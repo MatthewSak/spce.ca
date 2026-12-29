@@ -1,0 +1,13 @@
+# spce.ca web experiment
+
+[Engineering portfolio](https://github.com/MatthewSak/engineering-portfolio)
+
+An early one-page site I built while learning HTML, CSS, and JavaScript. It brings markup, page styling, and browser-side code together in a small static project.
+
+| File | Role |
+|---|---|
+| [`index.html`](index.html) | Page markup and script entry point |
+| [`style.css`](style.css) | Page styling |
+| [`resources/`](resources/) | Supporting browser-side scripts |
+
+Read [`index.html`](index.html) alongside [`style.css`](style.css) to see how the original layout and interactions were assembled. The project is preserved as an early web experiment. Some presentation assets reference external hosts.
