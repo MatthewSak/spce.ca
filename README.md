@@ -11,3 +11,7 @@ An early one-page site I built while learning HTML, CSS, and JavaScript. It brin
 | [`resources/`](resources/) | Supporting browser-side scripts |
 
 Read [`index.html`](index.html) alongside [`style.css`](style.css) to see how the original layout and interactions were assembled. The project is preserved as an early web experiment. Some presentation assets reference external hosts.
+
+## Engineering report and project files
+
+[Engineering report (PDF)](docs/engineering-report.pdf) · [Report source (Markdown)](docs/engineering-report.md)
