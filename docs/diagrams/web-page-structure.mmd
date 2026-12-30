@@ -1,0 +1,8 @@
+flowchart LR
+    Browser["Browser"] --> HTML["index.html"]
+    HTML --> Content["Page sections and links"]
+    HTML --> CSS["style.css"]
+    HTML --> Scripts["Supporting scripts and assets"]
+    Content --> Page["Rendered page"]
+    CSS --> Page
+    Scripts --> Page
