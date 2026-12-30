@@ -1,0 +1,79 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[top=22mm,bottom=21mm,left=22mm,right=22mm]{geometry}
+\usepackage{XCharter}
+\usepackage{xcolor,graphicx,tabularx,booktabs,tikz}
+\usepackage{titlesec,enumitem,needspace,fancyhdr,hyperref}
+\usetikzlibrary{positioning,arrows.meta}
+
+\definecolor{ink}{HTML}{1B2837}
+\definecolor{accent}{HTML}{106067}
+\definecolor{muted}{HTML}{506170}
+\definecolor{rulegray}{HTML}{C5D1D6}
+\definecolor{panel}{HTML}{F0F6F6}
+\hypersetup{colorlinks=true,linkcolor=accent,urlcolor=accent,pdfauthor={Matthew Sakhno}}
+\color{ink}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\linespread{1.05}
+\raggedbottom
+\setlist{topsep=2pt,itemsep=2pt,parsep=0pt,leftmargin=1.6em}
+\titleformat{\section}{\normalfont\sffamily\bfseries\large\color{accent}}{}{0pt}{}
+\titleformat{\subsection}{\normalfont\sffamily\bfseries\color{accent}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{12pt}{2pt}
+\titlespacing*{\subsection}{0pt}{8pt}{2pt}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot[L]{\footnotesize\sffamily\textcolor{muted}{Matthew Sakhno \enspace / \enspace Engineering report}}
+\fancyfoot[R]{\footnotesize\sffamily\textcolor{muted}{\thepage}}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0.3pt}
+\newcommand{\reportheading}[1]{%
+  \noindent{\small\sffamily\bfseries\color{accent} ENGINEERING REPORT}\par\vspace{4pt}
+  {\raggedright\fontsize{23}{27}\selectfont\bfseries #1\par}\vspace{4pt}
+  {\small\sffamily\href{https://matthewsakhno.com/}{Matthew Sakhno}}\par
+  \vspace{4pt}{\color{rulegray}\hrule height 0.6pt}\vspace{8pt}}
+
+% Diagram boxes use the same labels and directions as the published report.
+\tikzset{component/.style={draw=accent,fill=panel,rounded corners=3pt,
+      minimum height=11mm,text width=27mm,align=center,inner sep=2mm,font=\small\sffamily},
+    cable/.style={draw=accent,thick,-{Stealth}},
+    edgecaption/.style={font=\scriptsize\sffamily,text=muted,align=center,fill=white,inner sep=1pt}}
+\hypersetup{pdftitle={spce.ca Static Web Experiment}}
+\begin{document}
+\reportheading{spce.ca Static Web Experiment}
+
+\textbf{Engineering report}
+
+\Needspace{3\baselineskip}\section*{Objective}
+
+Build a one-page personal site while learning the division between HTML structure, stylesheet rules, and browser-side code. The repository captures an early static project, with presentation dependencies assembled in the page.
+
+\Needspace{3\baselineskip}\section*{File structure}
+
+{\small\renewcommand{\arraystretch}{1.27}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.25\linewidth}Y@{}}
+\toprule
+\textbf{File} & \textbf{Role} \\
+\midrule
+\texttt{index.html} & Page structure, links, presentation assets, and script entry points. \\
+\texttt{style.css} & Layout and visual rules. \\
+\texttt{resources/\allowbreak{}jq.js} & Vendored browser library used by the original page. \\
+\texttt{resources/\allowbreak{}title.js} & Client-side title behavior. \\
+\texttt{resources/\allowbreak{}worker.js} & Client-side presentation logic. \\
+\bottomrule
+\end{tabularx}}
+
+
+Markup can be inspected independently of the remote assets. The styling, script order, and dependency paths are useful as a record of how the original layout was assembled.
+
+\Needspace{3\baselineskip}\section*{Static verification}
+
+The two project-authored JavaScript files passed \texttt{node --check}. The current checkout contains the main page, its stylesheet, and all three committed browser scripts. The markup also names a local \texttt{resources/\allowbreak{}visualizer.js} path that is absent from the repository. Some optional presentation assets depend on external hosts.
+
+A useful readiness check is to serve the checkout on a local static server with external requests disabled, then list which page elements render and which references fail. Compare that with the full source inventory before restoring a missing optional asset. No live rendering or third-party asset availability test was performed during this documentation pass.
+
+\href{https://github.com/MatthewSak/spce.ca/blob/main/README.md}{Project README}
+
+\end{document}
