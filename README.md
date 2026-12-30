@@ -16,8 +16,6 @@ Read [`index.html`](index.html) alongside [`style.css`](style.css) to see how th
 
 <img src="docs/diagrams/web-page-structure.png" width="914" alt="The browser loads index.html. Page content, CSS, scripts and assets come together in the rendered page.">
 
-[Editable diagram source](docs/diagrams/web-page-structure.mmd)
-
 The project uses a single static HTML entry point. The stylesheet and browser-side files supply the layout and interactions.
 
 ## Engineering report and project files
